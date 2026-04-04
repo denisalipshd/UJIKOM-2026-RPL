@@ -1,71 +1,80 @@
-###################
-What is CodeIgniter
-###################
+# Sistem Informasi Perpustakaan
 
-CodeIgniter is an Application Development Framework - a toolkit - for people
-who build web sites using PHP. Its goal is to enable you to develop projects
-much faster than you could if you were writing code from scratch, by providing
-a rich set of libraries for commonly needed tasks, as well as a simple
-interface and logical structure to access these libraries. CodeIgniter lets
-you creatively focus on your project by minimizing the amount of code needed
-for a given task.
+Sistem informasi perpustakaan berbasis web untuk mengelola koleksi buku, data anggota, dan transaksi peminjaman secara digital.
 
-*******************
-Release Information
-*******************
+## 🚀 Fitur Utama
+* **Autentikasi Multi-level:** Login terpisah untuk Admin dan Anggota.
+* **Manajemen Buku:** CRUD (Create, Read, Update, Delete) buku disertai unggah cover.
+* **Manajemen Anggota:** CRUD (Create, Read, Update, Delete) data anggota.
+* **Manajemen Transaksi Peminjaman:**
+    * **Tambah Peminjaman:** Mencatat transaksi baru saat anggota meminjam buku.
+    * **Pengembalian Buku:** Mengelola data transaksi yang telah selesai (buku kembali) untuk memperbarui status buku dan transaksi secara otomatis.
+    * **Hapus Transaksi:** Menghapus data riwayat peminjaman jika terjadi kesalahan input atau pembersihan data lama.
+* **Pencarian Responsif:** Mencari buku berdasarkan judul atau pengarang dengan tampilan Grid Card | (Anggota).
+* **Sistem Peminjaman:** Pengajuan pinjam buku melalui modal box dan validasi status ketersediaan | (Anggota).
+* **Security:** Proteksi URL menggunakan session pada setiap controller.
 
-This repo contains in-development code for future releases. To download the
-latest stable release please visit the `CodeIgniter Downloads
-<https://codeigniter.com/download>`_ page.
+## 🛠️ Teknologi yang Digunakan
+* **Framework:** CodeIgniter 3.1.x
+* **Bahasa:** PHP 7.4.x
+* **Database:** MySQL / MariaDB
+* **Frontend:** Bootstrap 5.3, FontAwesome, Google Fonts
 
-**************************
-Changelog and New Features
-**************************
+## 📋 Persiapan Instalasi
+1.  **Clone atau Download** repository ini ke folder `htdocs` (XAMPP).
+2.  **Impor Database:**
+    * Buka phpMyAdmin.
+    * Buat database baru bernama `perpustakaan`.
+    * Impor file `.sql` yang tersedia di folder `database/`.
+3.  **Konfigurasi Base URL:**
+    * Buka `application/config/config.php`.
+    * Ubah `$config['base_url'] = 'http://localhost/nama_project_anda/';`.
+4.  **Konfigurasi Database:**
+    * Buka `application/config/database.php`.
+    * Sesuaikan `username` dan `password` database Anda.
 
-You can find a list of all changes for each release in the `user
-guide change log <https://github.com/bcit-ci/CodeIgniter/blob/develop/user_guide_src/source/changelog.rst>`_.
+## 📖 Alur Kerja Aplikasi (Workflow)
 
-*******************
-Server Requirements
-*******************
+### 1. Alur Admin
+* Admin login ke sistem.
+* Mengelola master data buku (CRUD dan upload cover ke `./assets/img/buku/`).
+* Mengelola status ketersediaan buku.
+* Mengelola data anggota (CRUD).
+* Mengelola transaksi peminjaman (Tambah, Validasi Pengembalian, Hapus Transaksi).
 
-PHP version 5.6 or newer is recommended.
+### 2. Alur Anggota
+* Anggota login menggunakan akun yang sudah terdaftar.
+* Melihat koleksi buku yang dipinjam dan riwayat peminjaman pada Dashboard Anggota.
+* Melakukan pencarian buku pada halaman pencarian.
+* Klik tombol **"Pinjam Buku"**, mengisi tanggal pinjam & kembali di Modal, lalu kirim permintaan.
 
-It should work on 5.3.7 as well, but we strongly advise you NOT to run
-such old versions of PHP, because of potential security and performance
-issues, as well as missing features.
 
-************
-Installation
-************
 
-Please see the `installation section <https://codeigniter.com/userguide3/installation/index.html>`_
-of the CodeIgniter User Guide.
+## 📂 Struktur Folder & Arsitektur
+Daftar file utama yang mengelola logika bisnis aplikasi:
 
-*******
-License
-*******
+### 1. Controllers (`application/controllers/`)
+* **`Login.php`** - Menangani proses autentikasi (Login & Logout) untuk Admin dan Anggota.
+* **`Admin.php`** - Menangani tampilan Dashboard utama Admin.
+* **`Buku.php`** - Logika CRUD Buku (Tambah, Edit, Hapus) dan fungsi unggah cover buku.
+* **`Anggota.php`** - Manajemen data pengguna (Anggota), aktivasi akun, dan hapus data anggota.
+* **`Transaksi.php`** - Logika sirkulasi perpustakaan (Input peminjaman, update status kembali/selesai, dan hapus riwayat).
+* **`Das_anggota.php`** - Dashboard khusus Anggota untuk melihat koleksi dan melakukan pencarian buku.
 
-Please see the `license
-agreement <https://github.com/bcit-ci/CodeIgniter/blob/develop/user_guide_src/source/license.rst>`_.
+### 2. Models (`application/models/`)
+* **`M_login.php`** - Query verifikasi akun ke tabel admin dan anggota.
+* **`M_buku.php`** - Query manipulasi data tabel buku.
+* **`M_anggota.php`** - Query manipulasi data tabel anggota.
+* **`M_transaksi.php`** - Query untuk mencatat peminjaman dan relasi antar tabel (Join buku & anggota).
 
-*********
-Resources
-*********
+### 3. Views (`application/views/`)
+* **`admin/`** - Kumpulan interface untuk halaman kelola data (Dashboard, Buku, Anggota, Transaksi).
+* **`admin/layout/`** - Komponen template yang digunakan berulang (Header, Footer, Navbar).
+* **`v_das_anggota.php`** - Interface untuk halaman depan anggota.
+* **`v_cari_buku.php`** - Interface untuk halaman anggota pencarian buku.
+* **`v_profil_anggota.php`** - Interface untuk halaman profil anggota.
+* **`navbar_anggota.php`** - Komponen navigasi untuk halaman anggota.
 
--  `User Guide <https://codeigniter.com/docs>`_
--  `Contributing Guide <https://github.com/bcit-ci/CodeIgniter/blob/develop/contributing.md>`_
--  `Language File Translations <https://github.com/bcit-ci/codeigniter3-translations>`_
--  `Community Forums <http://forum.codeigniter.com/>`_
--  `Community Wiki <https://github.com/bcit-ci/CodeIgniter/wiki>`_
--  `Community Slack Channel <https://codeigniterchat.slack.com>`_
-
-Report security issues to our `Security Panel <mailto:security@codeigniter.com>`_
-or via our `page on HackerOne <https://hackerone.com/codeigniter>`_, thank you.
-
-***************
-Acknowledgement
-***************
-
-The CodeIgniter team would like to thank EllisLab, all the
-contributors to the CodeIgniter project and you, the CodeIgniter user.
+## 🔐 Akun Demo
+* **Admin:** username: `admin` | password: `admin0101`
+* **Anggota:** username: `anggota` | password: `anggota0101`
